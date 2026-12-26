@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\StudyProgram;
+use Illuminate\Database\Seeder;
 
 class StudyProgramSeeder extends Seeder
 {

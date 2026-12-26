@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TeachingMaterial extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'course_code',
         'course_name',
@@ -18,6 +21,6 @@ class TeachingMaterial extends Model
     ];
 
     protected $casts = [
-        'published_date' => 'date',
+        'semester' => 'integer',
     ];
 }

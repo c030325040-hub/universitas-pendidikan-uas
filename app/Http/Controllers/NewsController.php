@@ -2,9 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\News;
-use App\Models\Announcement;
 
 class NewsController extends Controller
 {

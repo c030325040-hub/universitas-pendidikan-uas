@@ -20,8 +20,8 @@
             @forelse($news as $newsItem)
             <a href="{{ route('news.show', $newsItem->slug) }}" class="h-full group bg-white border border-silver rounded-none flex flex-col hover:border-accent transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
                 <div class="aspect-video w-full bg-ash overflow-hidden border-b border-silver">
-                    @if($newsItem->image_path)
-                    <img src="{{ $newsItem->image_path }}" alt="{{ $newsItem->title }}" class="w-full h-full object-cover">
+                    @if($newsItem->image_url)
+                    <img src="{{ $newsItem->image_url }}" alt="{{ $newsItem->title }}" class="w-full h-full object-cover">
                     @endif
                 </div>
                 <div class="p-space-6 flex flex-col gap-space-3 flex-1">

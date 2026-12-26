@@ -14,6 +14,28 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
     
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 20px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            vertical-align: middle;
+        }
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-white text-noir font-body antialiased">
@@ -27,7 +49,7 @@
                     </a>
                 </div>
 
-                <nav role="navigation" aria-label="Navigasi Utama" class="hidden md:flex items-center gap-space-8">
+                <nav role="navigation" aria-label="Navigasi Utama" class="hidden md:flex items-center gap-space-6 lg:gap-space-8">
                     <a href="{{ route('home') }}" class="font-body text-body-sm font-medium text-charcoal hover:text-accent transition-colors duration-link-hover py-space-1 @if(request()->routeIs('home')) font-semibold !text-accent border-b-2 border-accent @endif">
                         Beranda
                     </a>
@@ -40,6 +62,24 @@
                     <a href="#kontak" class="font-body text-body-sm font-medium text-charcoal hover:text-accent transition-colors duration-link-hover py-space-1">
                         Kontak
                     </a>
+
+                    @guest
+                        <a href="{{ route('login') }}" class="font-body text-body-sm font-semibold text-white bg-accent hover:bg-charcoal transition-colors duration-link-hover px-space-4 py-space-2">
+                            Masuk
+                        </a>
+                    @else
+                        @if(auth()->user()->hasRole(['admin', 'editor']))
+                            <a href="{{ route('admin.dashboard') }}" class="font-body text-body-sm font-semibold text-accent border-b-2 border-accent hover:text-charcoal transition-colors duration-link-hover py-space-1 @if(request()->routeIs('admin.*')) font-bold @endif">
+                                Admin
+                            </a>
+                        @endif
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                            @csrf
+                            <button type="submit" class="font-body text-body-sm font-medium text-charcoal hover:text-accent transition-colors duration-link-hover py-space-1 cursor-pointer">
+                                Keluar
+                            </button>
+                        </form>
+                    @endguest
                 </nav>
             </div>
         </header>

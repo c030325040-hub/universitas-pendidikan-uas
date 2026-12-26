@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\TeachingMaterial;
+use App\Support\MediaUrl;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class TeachingMaterialController extends Controller
 {
@@ -14,10 +16,10 @@ class TeachingMaterialController extends Controller
         // Filter by search
         if ($request->has('search') && $request->search != '') {
             $search = $request->search;
-            $query->where(function($q) use ($search) {
+            $query->where(function ($q) use ($search) {
                 $q->where('course_code', 'like', "%{$search}%")
-                  ->orWhere('course_name', 'like', "%{$search}%")
-                  ->orWhere('lecturer', 'like', "%{$search}%");
+                    ->orWhere('course_name', 'like', "%{$search}%")
+                    ->orWhere('lecturer', 'like', "%{$search}%");
             });
         }
 
@@ -39,13 +41,32 @@ class TeachingMaterialController extends Controller
     public function download($id)
     {
         $material = TeachingMaterial::findOrFail($id);
-        
-        $filePath = public_path($material->file_path);
-        
-        if (file_exists($filePath)) {
-            return response()->download($filePath, $material->course_code . '-' . $material->course_name . '.pdf');
+
+        $path = $material->file_path;
+
+        if (empty($path)) {
+            abort(404, 'File tidak ditemukan.');
         }
-        
-        return redirect()->back()->with('error', 'File tidak ditemukan.');
+
+        $filename = $material->course_code.'-'.$material->course_name.'.pdf';
+        $normalized = ltrim($path, '/');
+
+        $disk = MediaUrl::disk();
+
+        if (Storage::disk($disk)->exists($normalized)) {
+            return Storage::disk($disk)->download($normalized, $filename);
+        }
+
+        if ($disk !== 'public' && Storage::disk('public')->exists($normalized)) {
+            return Storage::disk('public')->download($normalized, $filename);
+        }
+
+        $publicPath = public_path($normalized);
+
+        if (is_file($publicPath)) {
+            return response()->download($publicPath, $filename);
+        }
+
+        abort(404, 'File tidak ditemukan.');
     }
 }

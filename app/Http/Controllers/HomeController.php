@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Facility;
 use App\Models\HomeContent;
+use App\Models\News;
 use App\Models\StudyProgram;
 use App\Models\TeachingMaterial;
-use App\Models\News;
-use App\Models\Facility;
 
 class HomeController extends Controller
 {

@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\TeachingMaterial;
+use Illuminate\Database\Seeder;
 
 class TeachingMaterialSeeder extends Seeder
 {
@@ -16,7 +16,7 @@ class TeachingMaterialSeeder extends Seeder
                 'level' => 'S1',
                 'semester' => 3,
                 'lecturer' => 'Dr. Budi Santoso',
-                'file_path' => '/files/teaching-materials/tif-101-pemrograman-web.pdf',
+                'file_path' => '/files/teaching-materials/material-1.pdf',
                 'status' => 'published',
                 'description' => 'Materi dasar pemrograman web mencakup HTML, CSS, JavaScript, dan PHP',
             ],
@@ -26,7 +26,7 @@ class TeachingMaterialSeeder extends Seeder
                 'level' => 'S1',
                 'semester' => 5,
                 'lecturer' => 'Siti Nurlaila, M.Kom.',
-                'file_path' => '/files/teaching-materials/tif-203-basis-data-lanjut.pdf',
+                'file_path' => '/files/teaching-materials/material-2.pdf',
                 'status' => 'published',
                 'description' => 'Studi mendalam tentang desain basis data relasional, normalisasi, dan optimasi query',
             ],
@@ -36,7 +36,7 @@ class TeachingMaterialSeeder extends Seeder
                 'level' => 'S1',
                 'semester' => 3,
                 'lecturer' => 'Ahmad Fauzi, M.T.',
-                'file_path' => '/files/teaching-materials/si-105-analisis-desain-sistem.pdf',
+                'file_path' => '/files/teaching-materials/material-3.pdf',
                 'status' => 'published',
                 'description' => 'Metodologi analisis kebutuhan sistem dan perancangan aplikasi berbasis UML',
             ],
@@ -46,7 +46,7 @@ class TeachingMaterialSeeder extends Seeder
                 'level' => 'S1',
                 'semester' => 1,
                 'lecturer' => 'Dr. Hendra Wijaya',
-                'file_path' => '/files/teaching-materials/tif-102-algoritma-struktur-data.pdf',
+                'file_path' => '/files/teaching-materials/material-4.pdf',
                 'status' => 'published',
                 'description' => 'Konsep dasar algoritma, kompleksitas, array, linked list, stack, queue, tree, dan graph',
             ],
@@ -56,7 +56,7 @@ class TeachingMaterialSeeder extends Seeder
                 'level' => 'D3',
                 'semester' => 5,
                 'lecturer' => 'Ratna Dewi, M.Si.',
-                'file_path' => '/files/teaching-materials/mi-304-tata-kelola-ti.pdf',
+                'file_path' => '/files/teaching-materials/material-5.pdf',
                 'status' => 'published',
                 'description' => 'Framework COBIT dan ITIL untuk pengelolaan TI di organisasi',
             ],
@@ -66,7 +66,7 @@ class TeachingMaterialSeeder extends Seeder
                 'level' => 'S1',
                 'semester' => 7,
                 'lecturer' => 'Prof. Dr. Ahmad Syarif, M.T.',
-                'file_path' => '/files/teaching-materials/tif-401-metodologi-penelitian.pdf',
+                'file_path' => '/files/teaching-materials/material-6.pdf',
                 'status' => 'published',
                 'description' => 'Prinsip penelitian ilmiah, metode kuantitatif dan kualitatif dalam bidang informatika',
             ],
@@ -76,7 +76,7 @@ class TeachingMaterialSeeder extends Seeder
                 'level' => 'S1',
                 'semester' => 3,
                 'lecturer' => 'Dr. Budi Santoso',
-                'file_path' => '/files/teaching-materials/tif-205-pbo.pdf',
+                'file_path' => '/files/teaching-materials/material-7.pdf',
                 'status' => 'published',
                 'description' => 'Konsep OOP: enkapsulasi, inheritance, polimorfisme dengan Java dan C++',
             ],
@@ -86,7 +86,7 @@ class TeachingMaterialSeeder extends Seeder
                 'level' => 'S1',
                 'semester' => 5,
                 'lecturer' => 'Ahmad Fauzi, M.T.',
-                'file_path' => '/files/teaching-materials/si-201-sim.pdf',
+                'file_path' => '/files/teaching-materials/material-8.pdf',
                 'status' => 'published',
                 'description' => 'Peran sistem informasi dalam pengambilan keputusan manajerial',
             ],
@@ -96,7 +96,7 @@ class TeachingMaterialSeeder extends Seeder
                 'level' => 'S1',
                 'semester' => 5,
                 'lecturer' => 'Siti Nurlaila, M.Kom.',
-                'file_path' => '/files/teaching-materials/tif-301-jaringan-komputer.pdf',
+                'file_path' => '/files/teaching-materials/material-9.pdf',
                 'status' => 'published',
                 'description' => 'Arsitektur jaringan, protokol TCP/IP, routing, switching, dan keamanan jaringan',
             ],
@@ -106,7 +106,7 @@ class TeachingMaterialSeeder extends Seeder
                 'level' => 'S1',
                 'semester' => 7,
                 'lecturer' => 'Dr. Hendra Wijaya',
-                'file_path' => '/files/teaching-materials/tif-305-kecerdasan-buatan.pdf',
+                'file_path' => '/files/teaching-materials/material-10.pdf',
                 'status' => 'published',
                 'description' => 'Algoritma AI: search, machine learning, neural networks, dan aplikasi praktis',
             ],

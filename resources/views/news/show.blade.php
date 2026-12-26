@@ -26,10 +26,10 @@
                 </p>
             </header>
 
-            @if($newsItem->image_path)
+            @if($newsItem->image_url)
             <figure class="mb-space-8">
                 <div class="aspect-video w-full bg-ash border border-silver overflow-hidden">
-                    <img src="{{ $newsItem->image_path }}" alt="{{ $newsItem->title }}" class="w-full h-full object-cover">
+                    <img src="{{ $newsItem->image_url }}" alt="{{ $newsItem->title }}" class="w-full h-full object-cover">
                 </div>
                 @if($newsItem->excerpt)
                 <figcaption class="mt-space-2 font-body text-body-sm text-slate">
@@ -60,8 +60,8 @@
                 @foreach($relatedNews as $related)
                 <a href="{{ route('news.show', $related->slug) }}" class="group bg-white border border-silver rounded-none flex flex-col hover:border-accent transition-colors duration-state-change">
                     <div class="aspect-video w-full bg-ash overflow-hidden border-b border-silver">
-                        @if($related->image_path)
-                        <img src="{{ $related->image_path }}" alt="{{ $related->title }}" class="w-full h-full object-cover">
+                        @if($related->image_url)
+                        <img src="{{ $related->image_url }}" alt="{{ $related->title }}" class="w-full h-full object-cover">
                         @endif
                     </div>
                     <div class="p-space-4 flex flex-col gap-space-2">
