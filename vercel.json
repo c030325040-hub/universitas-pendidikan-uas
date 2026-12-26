@@ -1,14 +1,15 @@
 {
     "version": 2,
+    "outputDirectory": "public",
     "functions": {
         "api/index.php": {
-            "runtime": "vercel-php@8.5"
+            "runtime": "vercel-php@0.9.0"
         }
     },
     "routes": [
         {
             "src": "/(assets|build|storage|favicon\\.ico|robots\\.txt)(.*)",
-            "dest": "/public/$1$2"
+            "dest": "/$1$2"
         },
         {
             "src": "/(.*)",
