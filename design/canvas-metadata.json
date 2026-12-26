@@ -1,0 +1,93 @@
+{
+  "projectId": "4976945144686691473",
+  "title": "Universitas Pendidikan",
+  "projectType": "DESIGN_V2",
+  "visibility": "PRIVATE",
+  "origin": "WEB",
+  "url": "https://stitch.google.com/projects/4976945144686691473",
+  "createTime": "2026-12-26T05:45:59.123174Z",
+  "updateTime": "2026-12-26T05:59:38.748577Z",
+  "canvasNodes": [
+    {
+      "id": "node_12957131982511109412",
+      "sourceType": "DESIGN_SYSTEM",
+      "title": "Portal Universitas Pendidikan - Design System",
+      "sourceUri": "DESIGN.md",
+      "x": 0,
+      "y": 0,
+      "width": 960,
+      "height": 1440,
+      "createTime": "2026-12-26T05:46:44.790935Z",
+      "updateTime": "2026-12-26T05:47:04.888347Z"
+    },
+    {
+      "id": "node_137359030592528965",
+      "sourceType": "SCREEN",
+      "deviceType": "DESKTOP",
+      "title": "Beranda - Portal Universitas Pendidikan",
+      "sourceUri": "screens/beranda/BerandaPortalUniversitas.html",
+      "x": 1060,
+      "y": 0,
+      "width": 1280,
+      "height": 2824,
+      "createTime": "2026-12-26T05:48:17.616884Z",
+      "updateTime": "2026-12-26T05:59:41.144100Z"
+    },
+    {
+      "id": "node_12001994586350197683",
+      "sourceType": "SCREEN",
+      "deviceType": "DESKTOP",
+      "title": "Repositori Perangkat Ajar",
+      "sourceUri": "screens/repositori/RepositoriPerangkatAjar.html",
+      "x": 2440,
+      "y": 0,
+      "width": 1280,
+      "height": 1247,
+      "createTime": "2026-12-26T05:48:17.985563Z",
+      "updateTime": "2026-12-26T05:52:21.102985Z"
+    },
+    {
+      "id": "node_3931563872780281986",
+      "sourceType": "SCREEN",
+      "deviceType": "DESKTOP",
+      "title": "Detail Berita & Pengumuman",
+      "sourceUri": "screens/detail-berita/DetailBeritaPengumuman.html",
+      "x": 3820,
+      "y": 0,
+      "width": 1280,
+      "height": 1929,
+      "createTime": "2026-12-26T05:48:18.307930Z",
+      "updateTime": "2026-12-26T05:50:25.895358Z"
+    },
+    {
+      "id": "node_4672688680969748255",
+      "sourceType": "SCREEN",
+      "deviceType": "DESKTOP",
+      "title": "Panel Admin - Kelola Perangkat Ajar",
+      "sourceUri": "screens/panel-admin/PanelAdminPerangkatAjar.html",
+      "x": 1060,
+      "y": 3024,
+      "width": 1280,
+      "height": 1024,
+      "createTime": "2026-12-26T05:48:18.626707Z",
+      "updateTime": "2026-12-26T05:53:34.050267Z"
+    },
+    {
+      "id": "node_2219522176474268315",
+      "sourceType": "SCREEN",
+      "deviceType": "DESKTOP",
+      "title": "Halaman Error 404",
+      "sourceUri": "screens/halaman-error/HalamanError404.html",
+      "x": 2440,
+      "y": 3024,
+      "width": 1280,
+      "height": 1024,
+      "createTime": "2026-12-26T05:48:18.952414Z",
+      "updateTime": "2026-12-26T05:53:34.050267Z"
+    }
+  ],
+  "conversationId": "12288691087555479723",
+  "commentThreadsCount": 0,
+  "exportedAt": "2026-12-26T06:54:00Z",
+  "notes": "Diekspor melalui StitchMCP tanpa menyalin API key, token, header autentikasi, atau signed download URL."
+}

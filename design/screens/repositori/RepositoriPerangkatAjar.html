@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repositori Perangkat Ajar — Portal Universitas Pendidikan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-white text-noir font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Masthead (Shared Shell) -->
+    <header class="bg-white border-b border-silver sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8 min-h-[64px] md:min-h-[72px] flex items-center justify-between gap-space-4">
+        <div class="flex items-center gap-space-4">
+          <button type="button" aria-label="Buka menu navigasi" class="md:hidden inline-flex items-center justify-center w-9 h-9 text-noir hover:bg-ash">
+            <span class="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+          <a href="../beranda/BerandaPortalUniversitas.html" class="font-headline font-bold text-body-md md:text-[18px] tracking-tight text-noir focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            UNIVERSITAS PENDIDIKAN
+          </a>
+        </div>
+
+        <nav role="navigation" aria-label="Navigasi Utama" class="hidden md:flex items-center gap-space-8">
+          <a href="../beranda/BerandaPortalUniversitas.html" class="font-body text-body-sm font-medium text-charcoal hover:text-accent transition-colors duration-link-hover py-space-1">Beranda</a>
+          <a href="#" aria-current="page" class="font-body text-body-sm font-semibold text-accent border-b-2 border-accent py-space-1">Repositori Perangkat Ajar</a>
+          <a href="../detail-berita/DetailBeritaPengumuman.html" class="font-body text-body-sm font-medium text-charcoal hover:text-accent transition-colors duration-link-hover py-space-1">Berita &amp; Pengumuman</a>
+          <a href="#kontak" class="font-body text-body-sm font-medium text-charcoal hover:text-accent transition-colors duration-link-hover py-space-1">Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-space-2">
+          <a href="../panel-admin/PanelAdminPerangkatAjar.html" aria-label="Buka Panel Admin" title="Panel Admin" class="inline-flex items-center justify-center w-9 h-9 text-charcoal hover:text-accent hover:bg-ash transition-colors duration-link-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main role="main" class="flex-1">
+
+      <!-- Page Header -->
+      <section class="bg-ash border-b border-silver py-space-12">
+        <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8 flex flex-col gap-space-3">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-noir">REPOSITORI PERANGKAT AJAR</h1>
+          <p class="font-body text-body-lg text-slate max-w-2xl">
+            Akses materi perkuliahan resmi dari berbagai program studi
+          </p>
+        </div>
+      </section>
+
+      <!-- Filter & Tabel Metadata -->
+      <section class="py-space-12 bg-white">
+        <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8 flex flex-col gap-space-8">
+
+          <!-- Filter & Search Bar -->
+          <div class="bg-white border border-silver p-space-6 flex flex-col gap-space-4">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-space-2">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Cari mata kuliah, dosen, atau kode</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-slate absolute left-space-3 pointer-events-none" aria-hidden="true">search</span>
+                <input
+                  id="repo-search"
+                  type="search"
+                  placeholder="Cari mata kuliah, dosen, atau kode..."
+                  class="w-full pl-space-10 pr-space-4 py-space-3 font-body text-body-md text-noir bg-white border border-silver rounded-none placeholder:text-slate focus:outline-none focus:border-accent focus:ring-0 transition-colors duration-state-change"
+                >
+              </div>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-space-4">
+              <div class="flex items-center gap-space-2">
+                <label for="filter-jenjang" class="font-label text-label-md text-charcoal">Jenjang:</label>
+                <select id="filter-jenjang" class="min-w-[160px] px-space-4 py-space-2 pr-space-10 font-body text-body-sm text-noir bg-white border border-silver rounded-none focus:outline-none focus:border-accent focus:ring-0">
+                  <option value="all">Semua</option>
+                  <option value="S1">S1</option>
+                  <option value="D3">D3</option>
+                </select>
+              </div>
+
+              <div class="flex items-center gap-space-2">
+                <label for="filter-semester" class="font-label text-label-md text-charcoal">Semester:</label>
+                <select id="filter-semester" class="min-w-[160px] px-space-4 py-space-2 pr-space-10 font-body text-body-sm text-noir bg-white border border-silver rounded-none focus:outline-none focus:border-accent focus:ring-0">
+                  <option value="all">Semua</option>
+                  <option value="1">1</option>
+                  <option value="3">3</option>
+                  <option value="5">5</option>
+                  <option value="7">7</option>
+                </select>
+              </div>
+
+              <button
+                id="reset-filter"
+                type="button"
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                class="bg-white text-accent border border-silver px-space-4 py-space-2 rounded-none font-label text-label-md hover:border-accent hover:bg-accent-light transition-colors duration-state-change"
+              >
+                <span data-design-text-token="label-md">Reset Filter</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Desktop Compact Archive Table (1366px) -->
+          <!-- COMPONENT: table-interactive -->
+          <div
+            data-component-id="table-interactive"
+            data-component-type="table"
+            data-component-variant="interactive"
+            class="hidden md:block w-full border border-silver bg-white overflow-x-auto"
+          >
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-ash border-b-2 border-charcoal">
+                <tr>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Kode MK</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Nama Mata Kuliah</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Jenjang</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Semester</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Dosen</span>
+                  </th>
+                  <th scope="col" class="py-space-3 px-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider text-right">
+                    <span data-design-text-token="label-sm">Aksi</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="repo-table-body" class="divide-y divide-silver">
+                <tr class="repo-row hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="S1" data-semester="3">
+                  <td class="py-space-2 px-space-4 font-mono text-mono-sm text-noir"><span data-design-text-token="mono-sm">TIF-101</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-noir"><span data-design-text-token="body-sm">Pemrograman Web</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">S1</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal tabular-nums"><span data-design-text-token="body-sm">3</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">Dr. Budi Santoso</span></td>
+                  <td class="py-space-2 px-space-4 text-right">
+                    <button type="button" aria-label="Unduh materi Pemrograman Web" class="inline-flex items-center justify-center w-8 h-8 text-accent hover:bg-white border border-transparent hover:border-silver transition-colors">
+                      <span class="material-symbols-outlined text-[18px]">download</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="repo-row hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="S1" data-semester="5">
+                  <td class="py-space-2 px-space-4 font-mono text-mono-sm text-noir"><span data-design-text-token="mono-sm">TIF-203</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-noir"><span data-design-text-token="body-sm">Basis Data Lanjut</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">S1</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal tabular-nums"><span data-design-text-token="body-sm">5</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">Siti Nurlaila, M.Kom.</span></td>
+                  <td class="py-space-2 px-space-4 text-right">
+                    <button type="button" aria-label="Unduh materi Basis Data Lanjut" class="inline-flex items-center justify-center w-8 h-8 text-accent hover:bg-white border border-transparent hover:border-silver transition-colors">
+                      <span class="material-symbols-outlined text-[18px]">download</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="repo-row hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="S1" data-semester="3">
+                  <td class="py-space-2 px-space-4 font-mono text-mono-sm text-noir"><span data-design-text-token="mono-sm">SI-105</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-noir"><span data-design-text-token="body-sm">Analisis &amp; Desain Sistem</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">S1</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal tabular-nums"><span data-design-text-token="body-sm">3</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">Ahmad Fauzi, M.T.</span></td>
+                  <td class="py-space-2 px-space-4 text-right">
+                    <button type="button" aria-label="Unduh materi Analisis dan Desain Sistem" class="inline-flex items-center justify-center w-8 h-8 text-accent hover:bg-white border border-transparent hover:border-silver transition-colors">
+                      <span class="material-symbols-outlined text-[18px]">download</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="repo-row hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="S1" data-semester="1">
+                  <td class="py-space-2 px-space-4 font-mono text-mono-sm text-noir"><span data-design-text-token="mono-sm">TIF-102</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-noir"><span data-design-text-token="body-sm">Algoritma &amp; Struktur Data</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">S1</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal tabular-nums"><span data-design-text-token="body-sm">1</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">Dr. Hendra Wijaya</span></td>
+                  <td class="py-space-2 px-space-4 text-right">
+                    <button type="button" aria-label="Unduh materi Algoritma dan Struktur Data" class="inline-flex items-center justify-center w-8 h-8 text-accent hover:bg-white border border-transparent hover:border-silver transition-colors">
+                      <span class="material-symbols-outlined text-[18px]">download</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="repo-row hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="D3" data-semester="5">
+                  <td class="py-space-2 px-space-4 font-mono text-mono-sm text-noir"><span data-design-text-token="mono-sm">MI-304</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-noir"><span data-design-text-token="body-sm">Tata Kelola Teknologi Informasi</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">D3</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal tabular-nums"><span data-design-text-token="body-sm">5</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">Ratna Dewi, M.Si.</span></td>
+                  <td class="py-space-2 px-space-4 text-right">
+                    <button type="button" aria-label="Unduh materi Tata Kelola Teknologi Informasi" class="inline-flex items-center justify-center w-8 h-8 text-accent hover:bg-white border border-transparent hover:border-silver transition-colors">
+                      <span class="material-symbols-outlined text-[18px]">download</span>
+                    </button>
+                  </td>
+                </tr>
+                <tr class="repo-row hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="S1" data-semester="7">
+                  <td class="py-space-2 px-space-4 font-mono text-mono-sm text-noir"><span data-design-text-token="mono-sm">TIF-401</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-noir"><span data-design-text-token="body-sm">Metodologi Penelitian Informatika</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">S1</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal tabular-nums"><span data-design-text-token="body-sm">7</span></td>
+                  <td class="py-space-2 px-space-4 font-body text-body-sm text-charcoal"><span data-design-text-token="body-sm">Prof. Dr. Ahmad Syarif, M.T.</span></td>
+                  <td class="py-space-2 px-space-4 text-right">
+                    <button type="button" aria-label="Unduh materi Metodologi Penelitian Informatika" class="inline-flex items-center justify-center w-8 h-8 text-accent hover:bg-white border border-transparent hover:border-silver transition-colors">
+                      <span class="material-symbols-outlined text-[18px]">download</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Tight Stacked Archive List (360px) -->
+          <div class="border border-silver divide-y divide-silver bg-white md:hidden" role="list" aria-label="Daftar arsip perangkat ajar">
+            <div role="listitem" class="repo-mobile-row px-space-3 py-space-3 flex items-center justify-between gap-space-3 hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="S1" data-semester="3">
+              <div class="min-w-0 flex flex-col gap-space-1">
+                <div class="flex items-center gap-space-2">
+                  <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">TIF-101</span>
+                  <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">S1 &middot; Sem 3</span>
+                </div>
+                <p class="font-body text-body-md text-noir" data-design-text-token="body-md">Pemrograman Web</p>
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Dr. Budi Santoso</p>
+              </div>
+              <button type="button" aria-label="Unduh materi Pemrograman Web" class="inline-flex items-center justify-center w-9 h-9 border border-silver text-accent bg-white hover:border-accent hover:bg-accent-light shrink-0 transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </div>
+
+            <div role="listitem" class="repo-mobile-row px-space-3 py-space-3 flex items-center justify-between gap-space-3 hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="S1" data-semester="5">
+              <div class="min-w-0 flex flex-col gap-space-1">
+                <div class="flex items-center gap-space-2">
+                  <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">TIF-203</span>
+                  <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">S1 &middot; Sem 5</span>
+                </div>
+                <p class="font-body text-body-md text-noir" data-design-text-token="body-md">Basis Data Lanjut</p>
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Siti Nurlaila, M.Kom.</p>
+              </div>
+              <button type="button" aria-label="Unduh materi Basis Data Lanjut" class="inline-flex items-center justify-center w-9 h-9 border border-silver text-accent bg-white hover:border-accent hover:bg-accent-light shrink-0 transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </div>
+
+            <div role="listitem" class="repo-mobile-row px-space-3 py-space-3 flex items-center justify-between gap-space-3 hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="S1" data-semester="3">
+              <div class="min-w-0 flex flex-col gap-space-1">
+                <div class="flex items-center gap-space-2">
+                  <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">SI-105</span>
+                  <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">S1 &middot; Sem 3</span>
+                </div>
+                <p class="font-body text-body-md text-noir" data-design-text-token="body-md">Analisis &amp; Desain Sistem</p>
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Ahmad Fauzi, M.T.</p>
+              </div>
+              <button type="button" aria-label="Unduh materi Analisis dan Desain Sistem" class="inline-flex items-center justify-center w-9 h-9 border border-silver text-accent bg-white hover:border-accent hover:bg-accent-light shrink-0 transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </div>
+
+            <div role="listitem" class="repo-mobile-row px-space-3 py-space-3 flex items-center justify-between gap-space-3 hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="S1" data-semester="1">
+              <div class="min-w-0 flex flex-col gap-space-1">
+                <div class="flex items-center gap-space-2">
+                  <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">TIF-102</span>
+                  <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">S1 &middot; Sem 1</span>
+                </div>
+                <p class="font-body text-body-md text-noir" data-design-text-token="body-md">Algoritma &amp; Struktur Data</p>
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Dr. Hendra Wijaya</p>
+              </div>
+              <button type="button" aria-label="Unduh materi Algoritma dan Struktur Data" class="inline-flex items-center justify-center w-9 h-9 border border-silver text-accent bg-white hover:border-accent hover:bg-accent-light shrink-0 transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </div>
+
+            <div role="listitem" class="repo-mobile-row px-space-3 py-space-3 flex items-center justify-between gap-space-3 hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="D3" data-semester="5">
+              <div class="min-w-0 flex flex-col gap-space-1">
+                <div class="flex items-center gap-space-2">
+                  <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">MI-304</span>
+                  <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">D3 &middot; Sem 5</span>
+                </div>
+                <p class="font-body text-body-md text-noir" data-design-text-token="body-md">Tata Kelola Teknologi Informasi</p>
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Ratna Dewi, M.Si.</p>
+              </div>
+              <button type="button" aria-label="Unduh materi Tata Kelola Teknologi Informasi" class="inline-flex items-center justify-center w-9 h-9 border border-silver text-accent bg-white hover:border-accent hover:bg-accent-light shrink-0 transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </div>
+
+            <div role="listitem" class="repo-mobile-row px-space-3 py-space-3 flex items-center justify-between gap-space-3 hover:bg-accent-light transition-colors duration-link-hover" data-jenjang="S1" data-semester="7">
+              <div class="min-w-0 flex flex-col gap-space-1">
+                <div class="flex items-center gap-space-2">
+                  <span class="font-mono text-mono-sm text-accent" data-design-text-token="mono-sm">TIF-401</span>
+                  <span class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">S1 &middot; Sem 7</span>
+                </div>
+                <p class="font-body text-body-md text-noir" data-design-text-token="body-md">Metodologi Penelitian Informatika</p>
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Prof. Dr. Ahmad Syarif, M.T.</p>
+              </div>
+              <button type="button" aria-label="Unduh materi Metodologi Penelitian Informatika" class="inline-flex items-center justify-center w-9 h-9 border border-silver text-accent bg-white hover:border-accent hover:bg-accent-light shrink-0 transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="flex items-center justify-between border-t border-silver pt-space-6">
+            <p class="font-body text-body-sm text-slate tabular-nums">Menampilkan 6 dari 42 perangkat ajar</p>
+            <nav aria-label="Navigasi halaman repositori" class="flex items-center gap-space-2">
+              <button type="button" aria-current="page" class="px-space-3 py-space-1 bg-accent text-on-accent font-body text-body-sm font-medium tabular-nums">1</button>
+              <button type="button" class="px-space-3 py-space-1 bg-white text-charcoal border border-silver hover:border-accent font-body text-body-sm tabular-nums">2</button>
+              <button type="button" class="px-space-3 py-space-1 bg-white text-charcoal border border-silver hover:border-accent font-body text-body-sm tabular-nums">3</button>
+              <span class="px-space-2 font-body text-body-sm text-slate">...</span>
+              <button type="button" class="px-space-3 py-space-1 bg-white text-charcoal border border-silver hover:border-accent font-body text-body-sm tabular-nums">10</button>
+            </nav>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Shared Shell) -->
+    <footer id="kontak" class="bg-charcoal text-on-charcoal py-space-12">
+      <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-8 pb-space-10">
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">UNIVERSITAS PENDIDIKAN</h2>
+            <p class="font-body text-body-sm text-silver">
+              Platform portal akademik resmi untuk dokumentasi perkuliahan dan informasi institusi.
+            </p>
+          </div>
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">AKADEMIK</h2>
+            <ul class="flex flex-col gap-space-2 font-body text-body-sm text-silver">
+              <li><a href="../beranda/BerandaPortalUniversitas.html" class="hover:text-white transition-colors duration-link-hover">Program Studi</a></li>
+              <li><a href="#" class="hover:text-white transition-colors duration-link-hover">Repositori Perangkat Ajar</a></li>
+              <li><a href="#" class="hover:text-white transition-colors duration-link-hover">Kalender Akademik</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">INFORMASI</h2>
+            <ul class="flex flex-col gap-space-2 font-body text-body-sm text-silver">
+              <li><a href="../detail-berita/DetailBeritaPengumuman.html" class="hover:text-white transition-colors duration-link-hover">Berita Kampus</a></li>
+              <li><a href="../detail-berita/DetailBeritaPengumuman.html" class="hover:text-white transition-colors duration-link-hover">Pengumuman Resmi</a></li>
+              <li><a href="../beranda/BerandaPortalUniversitas.html" class="hover:text-white transition-colors duration-link-hover">Fasilitas Universitas</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">KONTAK</h2>
+            <ul class="flex flex-col gap-space-2 font-body text-body-sm text-silver">
+              <li>Email: akademik@unpend.ac.id</li>
+              <li>Telepon: (021) 555-0148</li>
+              <li>Alamat: Jl. Pendidikan Raya No. 10</li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-slate pt-space-6 text-center">
+          <p class="font-body text-body-sm text-silver">
+            &copy; 2026 Universitas Pendidikan. Rifa Zahro (C030325040)
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('repo-search');
+      const jenjangSelect = document.getElementById('filter-jenjang');
+      const semesterSelect = document.getElementById('filter-semester');
+      const resetBtn = document.getElementById('reset-filter');
+      const rows = Array.from(document.querySelectorAll('.repo-row, .repo-mobile-row'));
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        const jenjang = jenjangSelect.value;
+        const semester = semesterSelect.value;
+
+        rows.forEach((row) => {
+          const text = row.textContent.toLowerCase();
+          const matchQuery = !query || text.includes(query);
+          const matchJenjang = jenjang === 'all' || row.dataset.jenjang === jenjang;
+          const matchSemester = semester === 'all' || row.dataset.semester === semester;
+          row.style.display = matchQuery && matchJenjang && matchSemester ? '' : 'none';
+        });
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      jenjangSelect.addEventListener('change', applyFilters);
+      semesterSelect.addEventListener('change', applyFilters);
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        jenjangSelect.value = 'all';
+        semesterSelect.value = 'all';
+        applyFilters();
+      });
+    })();
+  </script>
+</body>
+</html>

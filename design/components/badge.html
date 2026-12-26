@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — Portal Universitas Pendidikan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-white text-noir font-body p-space-8 max-w-5xl mx-auto">
+
+  <header class="mb-space-12 border-b border-silver pb-space-6">
+    <h1 class="font-headline text-headline-lg text-noir mb-space-2">Badge</h1>
+    <p class="font-body text-body-md text-slate">
+      Indikator status minimal untuk menandai status publikasi dokumen (Published / Draft) di Panel Admin dan kategori arsip.
+    </p>
+  </header>
+
+  <section class="mb-space-12">
+    <h2 class="font-headline text-headline-md text-noir mb-space-2">status</h2>
+    <p class="font-body text-body-sm text-slate mb-space-6">
+      Penanda status publikasi perangkat ajar atau berita dengan radius 2px dan teks huruf kapital.
+    </p>
+    <div class="flex flex-wrap items-center gap-space-4">
+      <!-- COMPONENT: badge-success -->
+      <span
+        data-component-id="badge-success"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-block bg-success text-on-success px-space-3 py-space-1 rounded-sm font-label text-label-sm uppercase"
+      >
+        <span data-design-text-token="label-sm">Published</span>
+      </span>
+
+      <!-- COMPONENT: badge-draft -->
+      <span
+        data-component-id="badge-draft"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-block bg-slate text-on-charcoal px-space-3 py-space-1 rounded-sm font-label text-label-sm uppercase"
+      >
+        <span data-design-text-token="label-sm">Draft</span>
+      </span>
+    </div>
+  </section>
+
+</body>
+</html>

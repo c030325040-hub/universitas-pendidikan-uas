@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — Portal Universitas Pendidikan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-white text-noir font-body p-space-8 max-w-5xl mx-auto">
+
+  <header class="mb-space-12 border-b border-silver pb-space-6">
+    <h1 class="font-headline text-headline-lg text-noir mb-space-2">Table</h1>
+    <p class="font-body text-body-md text-slate">
+      Tabel katalog metadata akademik dengan kepala tabel latar ash, garis pemisah tebal charcoal, dan sorotan baris accent-light.
+    </p>
+  </header>
+
+  <section class="mb-space-12">
+    <h2 class="font-headline text-headline-md text-noir mb-space-2">standard</h2>
+    <p class="font-body text-body-sm text-slate mb-space-6">
+      Digunakan untuk cuplikan repositori pada Halaman Beranda.
+    </p>
+    <!-- COMPONENT: table-standard -->
+    <div
+      data-component-id="table-standard"
+      data-component-type="table"
+      data-component-variant="standard"
+      class="w-full border border-silver bg-white overflow-x-auto"
+    >
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-ash border-b-2 border-charcoal">
+          <tr>
+            <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Kode MK</span>
+            </th>
+            <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Nama Mata Kuliah</span>
+            </th>
+            <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Jenjang</span>
+            </th>
+            <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Dosen</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-silver">
+          <tr class="hover:bg-accent-light transition-colors duration-link-hover">
+            <td class="p-space-4 font-mono text-mono-sm text-noir">
+              <span data-design-text-token="mono-sm">TIF-101</span>
+            </td>
+            <td class="p-space-4 font-body text-body-md text-noir font-medium">
+              <span data-design-text-token="body-md">Pemrograman Web</span>
+            </td>
+            <td class="p-space-4 font-body text-body-md text-charcoal">
+              <span data-design-text-token="body-md">S1</span>
+            </td>
+            <td class="p-space-4 font-body text-body-md text-charcoal">
+              <span data-design-text-token="body-md">Dr. Budi Santoso</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-space-12">
+    <h2 class="font-headline text-headline-md text-noir mb-space-2">interactive</h2>
+    <p class="font-body text-body-sm text-slate mb-space-6">
+      Tabel repositori lengkap dengan kolom aksi unduh dan navigasi halaman.
+    </p>
+    <!-- COMPONENT: table-interactive -->
+    <div
+      data-component-id="table-interactive"
+      data-component-type="table"
+      data-component-variant="interactive"
+      class="w-full border border-silver bg-white overflow-x-auto"
+    >
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-ash border-b-2 border-charcoal">
+          <tr>
+            <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Kode MK</span>
+            </th>
+            <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Nama Mata Kuliah</span>
+            </th>
+            <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider text-right">
+              <span data-design-text-token="label-sm">Aksi</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-silver">
+          <tr class="hover:bg-accent-light transition-colors duration-link-hover">
+            <td class="p-space-4 font-mono text-mono-sm text-noir">
+              <span data-design-text-token="mono-sm">TIF-203</span>
+            </td>
+            <td class="p-space-4 font-body text-body-md text-noir font-medium">
+              <span data-design-text-token="body-md">Basis Data Lanjut</span>
+            </td>
+            <td class="p-space-4 text-right">
+              <button type="button" aria-label="Unduh Basis Data Lanjut" class="inline-flex items-center justify-center w-8 h-8 text-accent hover:bg-white border border-transparent hover:border-silver transition-colors">
+                <span class="material-symbols-outlined text-[20px]">download</span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-space-12">
+    <h2 class="font-headline text-headline-md text-noir mb-space-2">selectable</h2>
+    <p class="font-body text-body-sm text-slate mb-space-6">
+      Tabel manajemen CRUD pada Panel Admin dengan kotak centang untuk aksi massal.
+    </p>
+    <!-- COMPONENT: table-selectable -->
+    <div
+      data-component-id="table-selectable"
+      data-component-type="table"
+      data-component-variant="selectable"
+      class="w-full border border-silver bg-white overflow-x-auto"
+    >
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-ash border-b-2 border-charcoal">
+          <tr>
+            <th scope="col" class="p-space-4 w-12">
+              <input type="checkbox" aria-label="Pilih semua baris" class="w-4 h-4 border-silver text-accent rounded-none focus:ring-accent" />
+            </th>
+            <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Judul</span>
+            </th>
+            <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+              <span data-design-text-token="label-sm">Status</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-silver">
+          <tr aria-selected="true" class="bg-accent-light">
+            <td class="p-space-4">
+              <input type="checkbox" checked aria-label="Pilih Pemrograman Web" class="w-4 h-4 border-silver text-accent rounded-none focus:ring-accent" />
+            </td>
+            <td class="p-space-4 font-body text-body-md text-noir font-medium">
+              <span data-design-text-token="body-md">Pemrograman Web</span>
+            </td>
+            <td class="p-space-4">
+              <span class="inline-block bg-success text-on-success px-space-3 py-space-1 rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">Published</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</body>
+</html>

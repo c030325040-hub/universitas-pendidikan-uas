@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — Kelola Perangkat Ajar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-white text-noir font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar Navigation -->
+    <aside role="complementary" aria-label="Menu Panel Admin" class="w-full lg:w-[240px] bg-ash border-b lg:border-b-0 lg:border-r border-silver p-space-6 flex flex-col justify-between shrink-0 lg:min-h-screen">
+      <div class="flex flex-col gap-space-6">
+        <div class="border-b border-silver pb-space-4">
+          <a href="../beranda/BerandaPortalUniversitas.html" class="font-headline font-bold text-body-md tracking-tight text-noir block">
+            ADMIN PANEL
+          </a>
+          <p class="font-body text-body-sm text-slate">Universitas Pendidikan</p>
+        </div>
+
+        <nav role="navigation" aria-label="Navigasi Admin" class="flex flex-col gap-space-1">
+          <a href="#dashboard" class="flex items-center gap-space-3 px-space-4 py-space-3 font-body text-body-md font-medium text-charcoal hover:bg-white hover:text-accent transition-colors duration-link-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#perangkat-ajar" aria-current="page" class="flex items-center gap-space-3 px-space-4 py-space-3 font-body text-body-md font-medium text-accent bg-white border-l-[3px] border-accent">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span>Perangkat Ajar</span>
+          </a>
+          <a href="#berita" class="flex items-center gap-space-3 px-space-4 py-space-3 font-body text-body-md font-medium text-charcoal hover:bg-white hover:text-accent transition-colors duration-link-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+            <span>Berita</span>
+          </a>
+          <a href="#pengumuman" class="flex items-center gap-space-3 px-space-4 py-space-3 font-body text-body-md font-medium text-charcoal hover:bg-white hover:text-accent transition-colors duration-link-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+            <span>Pengumuman</span>
+          </a>
+          <a href="#pengguna" class="flex items-center gap-space-3 px-space-4 py-space-3 font-body text-body-md font-medium text-charcoal hover:bg-white hover:text-accent transition-colors duration-link-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span>Pengguna</span>
+          </a>
+          <a href="#pengaturan" class="flex items-center gap-space-3 px-space-4 py-space-3 font-body text-body-md font-medium text-charcoal hover:bg-white hover:text-accent transition-colors duration-link-hover">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span>Pengaturan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-space-6 border-t border-silver mt-space-6">
+        <a href="../beranda/BerandaPortalUniversitas.html" class="flex items-center gap-space-3 px-space-4 py-space-3 font-body text-body-md font-medium text-charcoal hover:bg-white hover:text-danger transition-colors duration-link-hover">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main role="main" class="flex-1 p-space-6 lg:p-space-10 bg-white">
+      <div class="max-w-5xl mx-auto flex flex-col gap-space-8">
+
+        <!-- Page Header + Action -->
+        <div class="flex flex-wrap items-center justify-between gap-space-4 border-b border-silver pb-space-6">
+          <div>
+            <h1 class="font-headline text-headline-md text-noir">KELOLA PERANGKAT AJAR</h1>
+            <p class="font-body text-body-sm text-slate">Kelola dokumen materi kuliah, status publikasi, dan metadata dosen.</p>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button
+            id="toggle-add-form"
+            type="button"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            class="inline-flex items-center gap-space-2 bg-accent text-on-accent px-space-6 py-space-3 rounded-none font-body text-body-md hover:bg-accent-hover transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="body-md">Tambah Baru</span>
+          </button>
+        </div>
+
+        <!-- Toolbar Search & Filter -->
+        <div class="flex flex-wrap items-center justify-between gap-space-4 bg-white border border-silver p-space-4">
+          <div class="relative flex-1 min-w-[240px]">
+            <span class="material-symbols-outlined text-[20px] text-slate absolute left-space-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input
+              type="search"
+              placeholder="Cari judul atau kode mata kuliah..."
+              class="w-full pl-space-10 pr-space-4 py-space-2 font-body text-body-sm text-noir bg-white border border-silver rounded-none placeholder:text-slate focus:outline-none focus:border-accent focus:ring-0"
+            />
+          </div>
+          <div class="flex items-center gap-space-2">
+            <label for="admin-status-filter" class="font-label text-label-md text-charcoal">Filter:</label>
+            <select id="admin-status-filter" class="px-space-4 py-space-2 pr-space-10 font-body text-body-sm text-noir bg-white border border-silver rounded-none focus:outline-none focus:border-accent focus:ring-0">
+              <option value="all">Semua</option>
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- CRUD Table -->
+        <!-- COMPONENT: table-selectable -->
+        <div
+          data-component-id="table-selectable"
+          data-component-type="table"
+          data-component-variant="selectable"
+          class="w-full border border-silver bg-white overflow-x-auto"
+        >
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-ash border-b-2 border-charcoal">
+              <tr>
+                <th scope="col" class="p-space-4 w-12">
+                  <input type="checkbox" aria-label="Pilih semua perangkat ajar" class="w-4 h-4 border-silver text-accent rounded-none focus:ring-accent" />
+                </th>
+                <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Judul</span>
+                </th>
+                <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Kode MK</span>
+                </th>
+                <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Jenjang</span>
+                </th>
+                <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider">
+                  <span data-design-text-token="label-sm">Status</span>
+                </th>
+                <th scope="col" class="p-space-4 font-label text-label-sm text-charcoal uppercase tracking-wider text-right">
+                  <span data-design-text-token="label-sm">Aksi</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-silver">
+              <tr class="hover:bg-accent-light transition-colors duration-link-hover">
+                <td class="p-space-4">
+                  <input type="checkbox" aria-label="Pilih Pemrograman Web" class="w-4 h-4 border-silver text-accent rounded-none focus:ring-accent" />
+                </td>
+                <td class="p-space-4 font-body text-body-md text-noir">
+                  <span data-design-text-token="body-md">Pemrograman Web</span>
+                </td>
+                <td class="p-space-4 font-mono text-mono-sm text-noir">
+                  <span data-design-text-token="mono-sm">TIF-101</span>
+                </td>
+                <td class="p-space-4 font-body text-body-md text-charcoal">
+                  <span data-design-text-token="body-md">S1</span>
+                </td>
+                <td class="p-space-4">
+                  <!-- COMPONENT: badge-success -->
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-block bg-success text-on-success px-space-3 py-space-1 rounded-sm font-label text-label-sm uppercase">
+                    <span data-design-text-token="label-sm">Published</span>
+                  </span>
+                </td>
+                <td class="p-space-4 text-right">
+                  <div class="inline-flex items-center gap-space-1">
+                    <button type="button" aria-label="Edit Pemrograman Web" class="inline-flex items-center justify-center w-8 h-8 text-accent hover:bg-white border border-transparent hover:border-silver">
+                      <span class="material-symbols-outlined text-[20px]">edit</span>
+                    </button>
+                    <button type="button" aria-label="Hapus Pemrograman Web" class="inline-flex items-center justify-center w-8 h-8 text-danger hover:bg-white border border-transparent hover:border-silver">
+                      <span class="material-symbols-outlined text-[20px]">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-accent-light transition-colors duration-link-hover">
+                <td class="p-space-4">
+                  <input type="checkbox" aria-label="Pilih Basis Data Lanjut" class="w-4 h-4 border-silver text-accent rounded-none focus:ring-accent" />
+                </td>
+                <td class="p-space-4 font-body text-body-md text-noir">
+                  <span data-design-text-token="body-md">Basis Data Lanjut</span>
+                </td>
+                <td class="p-space-4 font-mono text-mono-sm text-noir">
+                  <span data-design-text-token="mono-sm">TIF-203</span>
+                </td>
+                <td class="p-space-4 font-body text-body-md text-charcoal">
+                  <span data-design-text-token="body-md">S1</span>
+                </td>
+                <td class="p-space-4">
+                  <!-- COMPONENT: badge-draft -->
+                  <span data-component-id="badge-draft" data-component-type="badge" data-component-variant="status" role="status" class="inline-block bg-slate text-on-charcoal px-space-3 py-space-1 rounded-sm font-label text-label-sm uppercase">
+                    <span data-design-text-token="label-sm">Draft</span>
+                  </span>
+                </td>
+                <td class="p-space-4 text-right">
+                  <div class="inline-flex items-center gap-space-1">
+                    <button type="button" aria-label="Edit Basis Data Lanjut" class="inline-flex items-center justify-center w-8 h-8 text-accent hover:bg-white border border-transparent hover:border-silver">
+                      <span class="material-symbols-outlined text-[20px]">edit</span>
+                    </button>
+                    <button type="button" aria-label="Hapus Basis Data Lanjut" class="inline-flex items-center justify-center w-8 h-8 text-danger hover:bg-white border border-transparent hover:border-silver">
+                      <span class="material-symbols-outlined text-[20px]">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr class="hover:bg-accent-light transition-colors duration-link-hover">
+                <td class="p-space-4">
+                  <input type="checkbox" aria-label="Pilih Analisis dan Desain Sistem" class="w-4 h-4 border-silver text-accent rounded-none focus:ring-accent" />
+                </td>
+                <td class="p-space-4 font-body text-body-md text-noir">
+                  <span data-design-text-token="body-md">Analisis &amp; Desain Sistem</span>
+                </td>
+                <td class="p-space-4 font-mono text-mono-sm text-noir">
+                  <span data-design-text-token="mono-sm">SI-105</span>
+                </td>
+                <td class="p-space-4 font-body text-body-md text-charcoal">
+                  <span data-design-text-token="body-md">S1</span>
+                </td>
+                <td class="p-space-4">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-block bg-success text-on-success px-space-3 py-space-1 rounded-sm font-label text-label-sm uppercase">
+                    <span data-design-text-token="label-sm">Published</span>
+                  </span>
+                </td>
+                <td class="p-space-4 text-right">
+                  <div class="inline-flex items-center gap-space-1">
+                    <button type="button" aria-label="Edit Analisis dan Desain Sistem" class="inline-flex items-center justify-center w-8 h-8 text-accent hover:bg-white border border-transparent hover:border-silver">
+                      <span class="material-symbols-outlined text-[20px]">edit</span>
+                    </button>
+                    <button type="button" aria-label="Hapus Analisis dan Desain Sistem" class="inline-flex items-center justify-center w-8 h-8 text-danger hover:bg-white border border-transparent hover:border-silver">
+                      <span class="material-symbols-outlined text-[20px]">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bulk Action + Pagination -->
+        <div class="flex flex-wrap items-center justify-between gap-space-4">
+          <button type="button" class="bg-white text-danger border border-silver px-space-4 py-space-2 font-body text-body-sm font-medium hover:border-danger transition-colors">
+            Bulk Delete
+          </button>
+          <nav aria-label="Navigasi halaman admin" class="flex items-center gap-space-2">
+            <button type="button" aria-current="page" class="px-space-3 py-space-1 bg-accent text-on-accent font-body text-body-sm font-medium tabular-nums">1</button>
+            <button type="button" class="px-space-3 py-space-1 bg-white text-charcoal border border-silver hover:border-accent font-body text-body-sm tabular-nums">2</button>
+            <button type="button" class="px-space-3 py-space-1 bg-white text-charcoal border border-silver hover:border-accent font-body text-body-sm tabular-nums">3</button>
+            <button type="button" class="px-space-3 py-space-1 bg-white text-charcoal border border-silver hover:border-accent font-body text-body-sm">Next</button>
+          </nav>
+        </div>
+
+        <!-- Form Input (Tambah/Edit Perangkat Ajar) -->
+        <section id="admin-form-panel" class="bg-white border border-silver p-space-8 max-w-[800px]" hidden>
+          <h2 class="font-headline text-headline-sm text-noir border-b border-silver pb-space-4 mb-space-6">
+            TAMBAH PERANGKAT AJAR
+          </h2>
+          <form class="flex flex-col gap-space-6">
+            <label class="flex flex-col gap-space-2">
+              <span class="font-label text-label-md text-charcoal">Judul Mata Kuliah <span class="text-danger">*</span></span>
+              <input type="text" required placeholder="Contoh: Pemrograman Web" class="w-full px-space-4 py-space-3 font-body text-body-md text-noir bg-white border border-silver rounded-none focus:outline-none focus:border-accent focus:ring-0" />
+            </label>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-6">
+              <label class="flex flex-col gap-space-2">
+                <span class="font-label text-label-md text-charcoal">Kode Mata Kuliah <span class="text-danger">*</span></span>
+                <input type="text" required placeholder="Contoh: TIF-101" class="w-full px-space-4 py-space-3 font-mono text-mono-sm text-noir bg-white border border-silver rounded-none focus:outline-none focus:border-accent focus:ring-0" />
+              </label>
+              <label class="flex flex-col gap-space-2">
+                <span class="font-label text-label-md text-charcoal">Jenjang <span class="text-danger">*</span></span>
+                <select class="w-full px-space-4 py-space-3 font-body text-body-md text-noir bg-white border border-silver rounded-none focus:outline-none focus:border-accent focus:ring-0">
+                  <option value="S1">S1</option>
+                  <option value="D3">D3</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-6">
+              <label class="flex flex-col gap-space-2">
+                <span class="font-label text-label-md text-charcoal">Semester <span class="text-danger">*</span></span>
+                <select class="w-full px-space-4 py-space-3 font-body text-body-md text-noir bg-white border border-silver rounded-none focus:outline-none focus:border-accent focus:ring-0">
+                  <option value="1">1</option>
+                  <option value="3">3</option>
+                  <option value="5">5</option>
+                  <option value="7">7</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-space-2">
+                <span class="font-label text-label-md text-charcoal">Nama Dosen <span class="text-danger">*</span></span>
+                <input type="text" required placeholder="Contoh: Dr. Budi Santoso" class="w-full px-space-4 py-space-3 font-body text-body-md text-noir bg-white border border-silver rounded-none focus:outline-none focus:border-accent focus:ring-0" />
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-space-2">
+              <span class="font-label text-label-md text-charcoal">Unggah File <span class="text-danger">*</span></span>
+              <div class="flex flex-wrap items-center gap-space-4">
+                <button type="button" class="bg-white text-accent border border-silver px-space-4 py-space-2 font-body text-body-sm font-medium hover:border-accent hover:bg-accent-light">
+                  Pilih File...
+                </button>
+                <span class="font-body text-body-sm text-slate">silabus-tif101.pdf (2.5 MB)</span>
+              </div>
+            </div>
+
+            <label class="inline-flex items-center gap-space-3 font-body text-body-md text-noir cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 border-silver text-accent rounded-none focus:ring-accent" />
+              <span>Publish langsung</span>
+            </label>
+
+            <div class="flex items-center justify-end gap-space-3 pt-space-4 border-t border-silver">
+              <button type="button" id="cancel-add-form" class="bg-transparent text-charcoal px-space-6 py-space-3 font-body text-body-md font-medium hover:bg-ash">Batal</button>
+              <button type="button" class="bg-white text-accent border border-silver px-space-6 py-space-3 font-body text-body-md font-medium hover:border-accent hover:bg-accent-light">Simpan Draft</button>
+              <button type="submit" class="bg-accent text-on-accent px-space-6 py-space-3 font-body text-body-md font-medium hover:bg-accent-hover">Publish</button>
+            </div>
+          </form>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-add-form');
+      const cancelBtn = document.getElementById('cancel-add-form');
+      const formPanel = document.getElementById('admin-form-panel');
+      if (toggleBtn && formPanel) {
+        toggleBtn.addEventListener('click', () => {
+          formPanel.hidden = !formPanel.hidden;
+          if (!formPanel.hidden) formPanel.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+      if (cancelBtn && formPanel) {
+        cancelBtn.addEventListener('click', () => {
+          formPanel.hidden = true;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Halaman Tidak Ditemukan — Portal Universitas Pendidikan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-white text-noir font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Masthead (Shared Shell) -->
+    <header class="bg-white border-b border-silver sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8 min-h-[64px] md:min-h-[72px] flex items-center justify-between gap-space-4">
+        <div class="flex items-center gap-space-4">
+          <button type="button" aria-label="Buka menu navigasi" class="md:hidden inline-flex items-center justify-center w-9 h-9 text-noir hover:bg-ash">
+            <span class="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+          <a href="../beranda/BerandaPortalUniversitas.html" class="font-headline font-bold text-body-md md:text-[18px] tracking-tight text-noir focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            UNIVERSITAS PENDIDIKAN
+          </a>
+        </div>
+
+        <nav role="navigation" aria-label="Navigasi Utama" class="hidden md:flex items-center gap-space-8">
+          <a href="../beranda/BerandaPortalUniversitas.html" class="font-body text-body-sm font-medium text-charcoal hover:text-accent transition-colors duration-link-hover py-space-1">Beranda</a>
+          <a href="../repositori/RepositoriPerangkatAjar.html" class="font-body text-body-sm font-medium text-charcoal hover:text-accent transition-colors duration-link-hover py-space-1">Repositori Perangkat Ajar</a>
+          <a href="../detail-berita/DetailBeritaPengumuman.html" class="font-body text-body-sm font-medium text-charcoal hover:text-accent transition-colors duration-link-hover py-space-1">Berita &amp; Pengumuman</a>
+          <a href="#kontak" class="font-body text-body-sm font-medium text-charcoal hover:text-accent transition-colors duration-link-hover py-space-1">Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-space-2">
+          <a href="../panel-admin/PanelAdminPerangkatAjar.html" aria-label="Buka Panel Admin" title="Panel Admin" class="inline-flex items-center justify-center w-9 h-9 text-charcoal hover:text-accent hover:bg-ash transition-colors duration-link-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Centered Error 404 Content -->
+    <main role="main" class="flex-1 flex items-center justify-center py-space-24 px-space-4 bg-white">
+      <div class="max-w-[480px] mx-auto text-center flex flex-col items-center gap-space-6">
+        <p class="font-headline text-display-lg text-slate tracking-tight tabular-nums">404</p>
+        <h1 class="font-headline text-headline-md text-noir">HALAMAN TIDAK DITEMUKAN</h1>
+        <p class="font-body text-body-lg text-slate text-pretty">
+          Halaman yang Anda cari tidak ada atau telah dipindahkan.
+        </p>
+        <div class="pt-space-2">
+          <!-- COMPONENT: button-primary -->
+          <a
+            href="../beranda/BerandaPortalUniversitas.html"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center gap-space-2 bg-accent text-on-accent px-space-6 py-space-3 rounded-none font-body text-body-md font-medium hover:bg-accent-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="body-md">Kembali ke Beranda</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer (Shared Shell) -->
+    <footer id="kontak" class="bg-charcoal text-on-charcoal py-space-12">
+      <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-8 pb-space-10">
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">UNIVERSITAS PENDIDIKAN</h2>
+            <p class="font-body text-body-sm text-silver">
+              Platform portal akademik resmi untuk dokumentasi perkuliahan dan informasi institusi.
+            </p>
+          </div>
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">AKADEMIK</h2>
+            <ul class="flex flex-col gap-space-2 font-body text-body-sm text-silver">
+              <li><a href="../beranda/BerandaPortalUniversitas.html" class="hover:text-white transition-colors duration-link-hover">Program Studi</a></li>
+              <li><a href="../repositori/RepositoriPerangkatAjar.html" class="hover:text-white transition-colors duration-link-hover">Repositori Perangkat Ajar</a></li>
+              <li><a href="#" class="hover:text-white transition-colors duration-link-hover">Kalender Akademik</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">INFORMASI</h2>
+            <ul class="flex flex-col gap-space-2 font-body text-body-sm text-silver">
+              <li><a href="../detail-berita/DetailBeritaPengumuman.html" class="hover:text-white transition-colors duration-link-hover">Berita Kampus</a></li>
+              <li><a href="../detail-berita/DetailBeritaPengumuman.html" class="hover:text-white transition-colors duration-link-hover">Pengumuman Resmi</a></li>
+              <li><a href="../beranda/BerandaPortalUniversitas.html" class="hover:text-white transition-colors duration-link-hover">Fasilitas Universitas</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">KONTAK</h2>
+            <ul class="flex flex-col gap-space-2 font-body text-body-sm text-silver">
+              <li>Email: akademik@unpend.ac.id</li>
+              <li>Telepon: (021) 555-0148</li>
+              <li>Alamat: Jl. Pendidikan Raya No. 10</li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-slate pt-space-6 text-center">
+          <p class="font-body text-body-sm text-silver">
+            &copy; 2026 Universitas Pendidikan. Rifa Zahro (C030325040)
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

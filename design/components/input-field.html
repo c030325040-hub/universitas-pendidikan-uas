@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — Portal Universitas Pendidikan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-white text-noir font-body p-space-8 max-w-5xl mx-auto">
+
+  <header class="mb-space-12 border-b border-silver pb-space-6">
+    <h1 class="font-headline text-headline-lg text-noir mb-space-2">Input Field</h1>
+    <p class="font-body text-body-md text-slate">
+      Kolom isian formulir dan pencarian dengan border 1px, sudut siku, dan fokus border berwarna accent.
+    </p>
+  </header>
+
+  <section class="mb-space-12">
+    <h2 class="font-headline text-headline-md text-noir mb-space-2">text</h2>
+    <p class="font-body text-body-sm text-slate mb-space-6">
+      Input teks standar untuk formulir tambah/edit perangkat ajar pada panel admin.
+    </p>
+    <div class="max-w-md flex flex-col gap-space-6">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-space-2">
+        <span class="font-label text-label-md text-charcoal" data-design-text-token="label-md">Judul Mata Kuliah</span>
+        <input
+          type="text"
+          placeholder="Contoh: Pemrograman Web Lanjut"
+          aria-describedby="input-field-text-1-hint"
+          class="w-full px-space-4 py-space-3 font-body text-body-md text-noir bg-white border border-silver rounded-none placeholder:text-slate focus:outline-none focus:border-accent focus:ring-0 transition-colors duration-state-change"
+        >
+        <span id="input-field-text-1-hint" class="font-body text-body-sm text-slate" data-design-text-token="body-sm">Gunakan nama resmi mata kuliah sesuai kurikulum aktif.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-space-12">
+    <h2 class="font-headline text-headline-md text-noir mb-space-2">with-icon (search)</h2>
+    <p class="font-body text-body-sm text-slate mb-space-6">
+      Input pencarian dengan ikon kaca pembesar di sebelah kiri untuk halaman Repositori Perangkat Ajar dan Panel Admin.
+    </p>
+    <div class="max-w-xl">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-space-2">
+        <span class="sr-only" data-design-text-token="label-md">Pencarian Repositori</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-slate absolute left-space-3 pointer-events-none" aria-hidden="true">search</span>
+          <input
+            type="search"
+            placeholder="Cari mata kuliah, dosen, atau kode..."
+            class="w-full pl-space-10 pr-space-4 py-space-3 font-body text-body-md text-noir bg-white border border-silver rounded-none placeholder:text-slate focus:outline-none focus:border-accent focus:ring-0 transition-colors duration-state-change"
+          >
+        </div>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Portal Universitas Pendidikan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-white text-noir font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Masthead -->
+    <header class="bg-white border-b border-silver sticky top-0 z-30">
+      <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8 min-h-[64px] md:min-h-[72px] flex items-center justify-between gap-space-4">
+        <div class="flex items-center gap-space-4">
+          <button type="button" id="mobile-menu-btn" aria-label="Buka menu navigasi" class="md:hidden inline-flex items-center justify-center w-9 h-9 text-noir hover:bg-ash">
+            <span class="material-symbols-outlined text-[24px]">menu</span>
+          </button>
+          <a href="#" class="font-headline font-bold text-body-md md:text-[18px] tracking-tight text-noir focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            UNIVERSITAS PENDIDIKAN
+          </a>
+        </div>
+
+        <nav role="navigation" aria-label="Navigasi Utama" class="hidden md:flex items-center gap-space-8">
+          <a href="#" aria-current="page" class="font-body text-body-sm font-semibold text-accent-hover border-b-2 border-accent-hover py-space-1">Beranda</a>
+          <a href="../repositori/RepositoriPerangkatAjar.html" class="font-body text-body-sm font-medium text-charcoal hover:text-noir transition-colors duration-link-hover py-space-1">Repositori Perangkat Ajar</a>
+          <a href="../detail-berita/DetailBeritaPengumuman.html" class="font-body text-body-sm font-medium text-charcoal hover:text-noir transition-colors duration-link-hover py-space-1">Berita &amp; Pengumuman</a>
+          <a href="#kontak" class="font-body text-body-sm font-medium text-charcoal hover:text-noir transition-colors duration-link-hover py-space-1">Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-space-2">
+          <a href="../panel-admin/PanelAdminPerangkatAjar.html" aria-label="Buka Panel Admin" title="Panel Admin" class="inline-flex items-center justify-center w-9 h-9 text-charcoal hover:text-accent hover:bg-ash transition-colors duration-link-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main role="main" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="bg-ash border-b border-silver py-space-16 md:py-space-24">
+        <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8">
+          <div class="max-w-3xl flex flex-col items-start gap-space-6">
+            <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-noir text-balance">
+              PORTAL AKADEMIK<br>UNIVERSITAS PENDIDIKAN
+            </h1>
+            <p class="font-body text-body-lg text-slate max-w-[600px] text-pretty">
+              Platform terpadu untuk akses materi perkuliahan, berita kampus, dan informasi akademik mahasiswa &amp; dosen.
+            </p>
+            <div class="pt-space-2">
+              <!-- COMPONENT: button-primary -->
+              <a
+                href="../repositori/RepositoriPerangkatAjar.html"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                class="inline-flex items-center gap-space-2 bg-accent text-on-accent px-space-6 py-space-3 rounded-none font-body text-body-md hover:bg-accent-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+              >
+                <span data-design-text-token="body-md">Jelajahi Repositori</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ringkasan Program Studi -->
+      <section class="py-space-12 md:py-space-16 bg-white">
+        <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8">
+          <h2 class="font-headline text-headline-md text-noir mb-space-8">Program Studi</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-space-6 items-stretch">
+            <!-- COMPONENT: card-interactive-2 -->
+            <div
+              role="button"
+              tabindex="0"
+              data-component-id="card-interactive-2"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="h-full bg-white border border-silver p-space-6 rounded-none flex flex-col justify-between gap-space-4 hover:border-accent transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <header>
+                <h3 class="font-title text-title-lg text-noir" data-design-text-token="title-lg">Teknik Informatika</h3>
+              </header>
+              <div class="flex flex-col gap-space-1">
+                <p class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">S1 | 8 Semester</p>
+                <p class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">42 Mata Kuliah</p>
+              </div>
+            </div>
+
+            <div
+              role="button"
+              tabindex="0"
+              data-component-id="card-interactive-2"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="h-full bg-white border border-silver p-space-6 rounded-none flex flex-col justify-between gap-space-4 hover:border-accent transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <header>
+                <h3 class="font-title text-title-lg text-noir" data-design-text-token="title-lg">Sistem Informasi</h3>
+              </header>
+              <div class="flex flex-col gap-space-1">
+                <p class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">S1 | 8 Semester</p>
+                <p class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">40 Mata Kuliah</p>
+              </div>
+            </div>
+
+            <div
+              role="button"
+              tabindex="0"
+              data-component-id="card-interactive-2"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="h-full bg-white border border-silver p-space-6 rounded-none flex flex-col justify-between gap-space-4 hover:border-accent transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <header>
+                <h3 class="font-title text-title-lg text-noir" data-design-text-token="title-lg">Manajemen Informatika</h3>
+              </header>
+              <div class="flex flex-col gap-space-1">
+                <p class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">S1 | 8 Semester</p>
+                <p class="font-body text-body-sm text-slate tabular-nums" data-design-text-token="body-sm">38 Mata Kuliah</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sambutan Pimpinan Universitas -->
+      <section class="py-space-12 md:py-space-16 bg-accent-light border-y border-silver">
+        <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8">
+          <h2 class="font-label text-label-sm uppercase tracking-wider text-charcoal mb-space-6 border-b border-silver pb-space-3">
+            SAMBUTAN REKTOR
+          </h2>
+          <div class="flex flex-col md:flex-row items-start gap-space-8">
+            <img
+              src="../../images/rektor_ahmad_syarif.jpg"
+              alt="Foto resmi Prof. Dr. Ahmad Syarif, M.T., Rektor Universitas Pendidikan"
+              class="w-[120px] h-[120px] md:w-[160px] md:h-[160px] object-cover rounded-sm border-2 border-silver shrink-0"
+            />
+            <div class="flex flex-col gap-space-4 max-w-[640px]">
+              <blockquote class="font-body text-body-lg italic text-charcoal text-pretty">
+                "Selamat datang di Portal Akademik Universitas Pendidikan. Platform ini dirancang untuk memudahkan akses informasi perkuliahan, repositori perangkat ajar, serta dokumentasi ilmiah bagi seluruh mahasiswa dan dosen secara transparan dan terstruktur."
+              </blockquote>
+              <div>
+                <p class="font-body text-body-md font-semibold text-noir">Prof. Dr. Ahmad Syarif, M.T.</p>
+                <p class="font-body text-body-sm text-slate">Rektor Universitas Pendidikan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cuplikan Repositori Perangkat Ajar -->
+      <section class="py-space-12 md:py-space-16 bg-white">
+        <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8">
+          <div class="flex flex-wrap items-baseline justify-between gap-space-4 mb-space-8">
+            <h2 class="font-headline text-headline-md text-noir">Repositori Perangkat Ajar</h2>
+            <a href="../repositori/RepositoriPerangkatAjar.html" class="inline-flex items-center gap-space-1 font-body text-body-md font-semibold text-accent-hover hover:text-noir underline underline-offset-4 transition-colors duration-link-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <span>Lihat Semua</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div
+            data-component-id="table-standard"
+            data-component-type="table"
+            data-component-variant="standard"
+            class="w-full border border-silver bg-white overflow-x-auto"
+          >
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-ash border-b-2 border-charcoal">
+                <tr>
+                  <th scope="col" class="p-space-4 font-label text-label-sm text-noir uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Kode MK</span>
+                  </th>
+                  <th scope="col" class="p-space-4 font-label text-label-sm text-noir uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Nama Mata Kuliah</span>
+                  </th>
+                  <th scope="col" class="p-space-4 font-label text-label-sm text-noir uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Jenjang</span>
+                  </th>
+                  <th scope="col" class="p-space-4 font-label text-label-sm text-noir uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Dosen</span>
+                  </th>
+                  <th scope="col" class="p-space-4 font-label text-label-sm text-noir uppercase tracking-wider">
+                    <span data-design-text-token="label-sm">Status</span>
+                  </th>
+                  <th scope="col" class="p-space-4 font-label text-label-sm text-noir uppercase tracking-wider text-right">
+                    <span data-design-text-token="label-sm">Unduh</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-silver">
+                <tr class="hover:bg-accent-light transition-colors duration-link-hover">
+                  <td class="p-space-4 font-mono text-mono-sm text-noir">
+                    <span data-design-text-token="mono-sm">TIF-101</span>
+                  </td>
+                  <td class="p-space-4 font-body text-body-md text-noir">
+                    <span data-design-text-token="body-md">Pemrograman Web</span>
+                  </td>
+                  <td class="p-space-4 font-body text-body-md text-noir">
+                    <span data-design-text-token="body-md">S1</span>
+                  </td>
+                  <td class="p-space-4 font-body text-body-md text-charcoal">
+                    <span data-design-text-token="body-md">Dr. Budi Santoso</span>
+                  </td>
+                  <td class="p-space-4">
+                    <span class="inline-block bg-success text-on-success px-space-3 py-space-1 rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">Tersedia PDF</span>
+                  </td>
+                  <td class="p-space-4 text-right">
+                    <a href="../repositori/RepositoriPerangkatAjar.html" aria-label="Unduh materi Pemrograman Web" class="inline-flex items-center gap-space-1 bg-white text-accent-hover border border-charcoal px-space-3 py-space-1 font-label text-label-sm uppercase hover:bg-accent hover:text-on-accent transition-colors duration-link-hover">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                      <span data-design-text-token="label-sm">Unduh</span>
+                    </a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-accent-light transition-colors duration-link-hover">
+                  <td class="p-space-4 font-mono text-mono-sm text-noir">
+                    <span data-design-text-token="mono-sm">TIF-203</span>
+                  </td>
+                  <td class="p-space-4 font-body text-body-md text-noir">
+                    <span data-design-text-token="body-md">Basis Data Lanjut</span>
+                  </td>
+                  <td class="p-space-4 font-body text-body-md text-noir">
+                    <span data-design-text-token="body-md">S1</span>
+                  </td>
+                  <td class="p-space-4 font-body text-body-md text-charcoal">
+                    <span data-design-text-token="body-md">Siti Nurlaila, M.Kom.</span>
+                  </td>
+                  <td class="p-space-4">
+                    <span class="inline-block bg-success text-on-success px-space-3 py-space-1 rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">Tersedia PDF</span>
+                  </td>
+                  <td class="p-space-4 text-right">
+                    <a href="../repositori/RepositoriPerangkatAjar.html" aria-label="Unduh materi Basis Data Lanjut" class="inline-flex items-center gap-space-1 bg-white text-accent-hover border border-charcoal px-space-3 py-space-1 font-label text-label-sm uppercase hover:bg-accent hover:text-on-accent transition-colors duration-link-hover">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                      <span data-design-text-token="label-sm">Unduh</span>
+                    </a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-accent-light transition-colors duration-link-hover">
+                  <td class="p-space-4 font-mono text-mono-sm text-noir">
+                    <span data-design-text-token="mono-sm">SI-105</span>
+                  </td>
+                  <td class="p-space-4 font-body text-body-md text-noir">
+                    <span data-design-text-token="body-md">Analisis &amp; Desain Sistem</span>
+                  </td>
+                  <td class="p-space-4 font-body text-body-md text-noir">
+                    <span data-design-text-token="body-md">S1</span>
+                  </td>
+                  <td class="p-space-4 font-body text-body-md text-charcoal">
+                    <span data-design-text-token="body-md">Ahmad Fauzi, M.T.</span>
+                  </td>
+                  <td class="p-space-4">
+                    <span class="inline-block bg-success text-on-success px-space-3 py-space-1 rounded-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">Tersedia PDF</span>
+                  </td>
+                  <td class="p-space-4 text-right">
+                    <a href="../repositori/RepositoriPerangkatAjar.html" aria-label="Unduh materi Analisis dan Desain Sistem" class="inline-flex items-center gap-space-1 bg-white text-accent-hover border border-charcoal px-space-3 py-space-1 font-label text-label-sm uppercase hover:bg-accent hover:text-on-accent transition-colors duration-link-hover">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                      <span data-design-text-token="label-sm">Unduh</span>
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Berita & Pengumuman -->
+      <section class="py-space-12 md:py-space-16 bg-white border-t border-silver">
+        <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8">
+          <h2 class="font-headline text-headline-md text-noir mb-space-8">Berita &amp; Pengumuman</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-6 items-stretch">
+            <!-- COMPONENT: card-interactive -->
+            <a
+              href="../detail-berita/DetailBeritaPengumuman.html"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="h-full group bg-white border border-silver rounded-none flex flex-col hover:border-accent transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <div class="aspect-video w-full bg-ash overflow-hidden border-b border-silver">
+                <img src="../../images/berita_seminar_nasional.jpg" alt="Suasana simposium nasional di ruang kuliah utama" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-space-6 flex flex-col gap-space-3 flex-1">
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">20 Desember 2026</p>
+                <h3 class="font-title text-title-lg text-noir group-hover:text-accent transition-colors duration-link-hover line-clamp-2" data-design-text-token="title-lg">
+                  Simposium Nasional Kurikulum Arsip Digital Perguruan Tinggi 2026
+                </h3>
+              </div>
+            </a>
+
+            <a
+              href="../detail-berita/DetailBeritaPengumuman.html"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="h-full group bg-white border border-silver rounded-none flex flex-col hover:border-accent transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <div class="aspect-video w-full bg-ash overflow-hidden border-b border-silver">
+                <img src="../../images/berita_perpustakaan_arsip.jpg" alt="Koleksi buku dan meja baca perpustakaan pusat" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-space-6 flex flex-col gap-space-3 flex-1">
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">18 Desember 2026</p>
+                <h3 class="font-title text-title-lg text-noir group-hover:text-accent transition-colors duration-link-hover line-clamp-2" data-design-text-token="title-lg">
+                  Jadwal Pengisian Kartu Rencana Studi Semester Genap 2026/2027
+                </h3>
+              </div>
+            </a>
+
+            <a
+              href="../detail-berita/DetailBeritaPengumuman.html"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="h-full group bg-white border border-silver rounded-none flex flex-col hover:border-accent transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              <div class="aspect-video w-full bg-ash overflow-hidden border-b border-silver">
+                <img src="../../images/berita_gedung_kampus.jpg" alt="Fasad gedung rektorat dan pelataran kampus" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-space-6 flex flex-col gap-space-3 flex-1">
+                <p class="font-body text-body-sm text-slate" data-design-text-token="body-sm">15 Desember 2026</p>
+                <h3 class="font-title text-title-lg text-noir group-hover:text-accent transition-colors duration-link-hover line-clamp-2" data-design-text-token="title-lg">
+                  Pembukaan Hibah Penelitian Dosen dan Pengabdian Masyarakat
+                </h3>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fasilitas -->
+      <section class="py-space-12 md:py-space-16 bg-ash border-t border-silver">
+        <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8">
+          <h2 class="font-headline text-headline-md text-noir mb-space-8">Fasilitas</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-space-6 items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="outlined"
+              class="h-full bg-white border border-silver p-space-6 rounded-none flex flex-col gap-space-2"
+            >
+              <header>
+                <h3 class="font-title text-title-lg text-noir" data-design-text-token="title-lg">Perpustakaan Digital</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-slate tabular-nums" data-design-text-token="body-md">10.000+ Koleksi Buku &amp; Jurnal Terindeks</p>
+              </div>
+            </article>
+
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="outlined"
+              class="h-full bg-white border border-silver p-space-6 rounded-none flex flex-col gap-space-2"
+            >
+              <header>
+                <h3 class="font-title text-title-lg text-noir" data-design-text-token="title-lg">Lab Komputer</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-slate tabular-nums" data-design-text-token="body-md">200 Unit PC Workstation Terpadu</p>
+              </div>
+            </article>
+
+            <article
+              data-component-id="card-elevated"
+              data-component-type="card"
+              data-component-variant="outlined"
+              class="h-full bg-white border border-silver p-space-6 rounded-none flex flex-col gap-space-2"
+            >
+              <header>
+                <h3 class="font-title text-title-lg text-noir" data-design-text-token="title-lg">Ruang Seminar</h3>
+              </header>
+              <div>
+                <p class="font-body text-body-md text-slate tabular-nums" data-design-text-token="body-md">Kapasitas 300 Orang dengan Sistem Audio</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (4 Kolom) -->
+    <footer id="kontak" class="bg-charcoal text-on-charcoal py-space-12">
+      <div class="max-w-[1280px] mx-auto px-space-4 md:px-space-6 lg:px-space-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-8 pb-space-10">
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">UNIVERSITAS PENDIDIKAN</h2>
+            <p class="font-body text-body-sm text-silver">
+              Platform portal akademik resmi untuk dokumentasi perkuliahan dan informasi institusi.
+            </p>
+          </div>
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">AKADEMIK</h2>
+            <ul class="flex flex-col gap-space-2 font-body text-body-sm text-silver">
+              <li><a href="#" class="hover:text-white transition-colors duration-link-hover">Program Studi</a></li>
+              <li><a href="../repositori/RepositoriPerangkatAjar.html" class="hover:text-white transition-colors duration-link-hover">Repositori Perangkat Ajar</a></li>
+              <li><a href="#" class="hover:text-white transition-colors duration-link-hover">Kalender Akademik</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">INFORMASI</h2>
+            <ul class="flex flex-col gap-space-2 font-body text-body-sm text-silver">
+              <li><a href="../detail-berita/DetailBeritaPengumuman.html" class="hover:text-white transition-colors duration-link-hover">Berita Kampus</a></li>
+              <li><a href="../detail-berita/DetailBeritaPengumuman.html" class="hover:text-white transition-colors duration-link-hover">Pengumuman Resmi</a></li>
+              <li><a href="#" class="hover:text-white transition-colors duration-link-hover">Fasilitas Universitas</a></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-space-3">
+            <h2 class="font-label text-label-sm uppercase tracking-wider text-white">KONTAK</h2>
+            <ul class="flex flex-col gap-space-2 font-body text-body-sm text-silver">
+              <li>Email: akademik@unpend.ac.id</li>
+              <li>Telepon: (021) 555-0148</li>
+              <li>Alamat: Jl. Pendidikan Raya No. 10</li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-slate pt-space-6 text-center">
+          <p class="font-body text-body-sm text-silver">
+            &copy; 2026 Universitas Pendidikan. Rifa Zahro (C030325040)
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

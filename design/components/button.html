@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — Portal Universitas Pendidikan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-white text-noir font-body p-space-8 max-w-5xl mx-auto">
+
+  <header class="mb-space-12 border-b border-silver pb-space-6">
+    <h1 class="font-headline text-headline-lg text-noir mb-space-2">Button</h1>
+    <p class="font-body text-body-md text-slate">
+      Komponen tombol aksi utama, sekunder, ghost, dan ikon dengan sudut tajam bergaya editorial arsip akademik.
+    </p>
+  </header>
+
+  <section class="mb-space-12">
+    <h2 class="font-headline text-headline-md text-noir mb-space-2">primary &amp; secondary</h2>
+    <p class="font-body text-body-sm text-slate mb-space-6">
+      Gunakan Primary untuk aksi utama halaman (seperti Jelajahi Repositori atau Publish), dan Secondary untuk aksi pendamping.
+    </p>
+    <div class="flex flex-wrap items-center gap-space-4">
+      <div class="flex flex-col items-start gap-space-1">
+        <span class="font-label text-label-sm text-slate uppercase">Primary</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="bg-accent text-on-accent px-space-6 py-space-3 rounded-none font-body text-body-md font-medium hover:bg-accent-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          <span data-design-text-token="body-md">Simpan Perubahan</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-space-1">
+        <span class="font-label text-label-sm text-slate uppercase">Secondary</span>
+        <!-- COMPONENT: button-secondary -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="bg-white text-accent border border-silver px-space-6 py-space-3 rounded-none font-body text-body-md font-medium hover:border-accent hover:bg-accent-light transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+        >
+          <span data-design-text-token="body-md">Simpan Draft</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-space-1">
+        <span class="font-label text-label-sm text-slate uppercase">Ghost</span>
+        <!-- COMPONENT: button-tertiary -->
+        <button
+          data-component-id="button-tertiary"
+          data-component-type="button"
+          data-component-variant="tertiary"
+          type="button"
+          class="bg-transparent text-charcoal px-space-6 py-space-3 rounded-none font-body text-body-md font-medium hover:bg-ash transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+        >
+          <span data-design-text-token="body-md">Batal</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-start gap-space-1">
+        <span class="font-label text-label-sm text-slate uppercase">Disabled</span>
+        <button
+          data-component-id="button-primary-disabled"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="bg-accent text-on-accent px-space-6 py-space-3 rounded-none font-body text-body-md font-medium opacity-50 cursor-not-allowed"
+        >
+          <span data-design-text-token="body-md">Nonaktif</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-space-12">
+    <h2 class="font-headline text-headline-md text-noir mb-space-2">icon</h2>
+    <p class="font-body text-body-sm text-slate mb-space-6">
+      Tombol ikon ringkas untuk aksi baris tabel seperti unduh materi, sunting, atau hapus data. Wajib memiliki aria-label.
+    </p>
+    <div class="flex flex-wrap items-center gap-space-4">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Unduh perangkat ajar"
+        class="inline-flex items-center justify-center w-9 h-9 text-accent hover:bg-accent-light rounded-none transition-colors duration-link-hover ease-link-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+      >
+        <span class="material-symbols-outlined text-[20px]">download</span>
+      </button>
+
+      <!-- COMPONENT: button-icon-danger -->
+      <button
+        data-component-id="button-icon-danger"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Hapus item"
+        class="inline-flex items-center justify-center w-9 h-9 text-danger hover:bg-ash rounded-none transition-colors duration-link-hover ease-link-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+      >
+        <span class="material-symbols-outlined text-[20px]">delete</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-space-12">
+    <h2 class="font-headline text-headline-md text-noir mb-space-2">with-icon</h2>
+    <p class="font-body text-body-sm text-slate mb-space-6">
+      Tombol dengan ikon pengarah untuk aksi utama seperti navigasi ke repositori atau penambahan entri baru di panel admin.
+    </p>
+    <div class="flex flex-wrap items-center gap-space-4">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center gap-space-2 bg-accent text-on-accent px-space-6 py-space-3 rounded-none font-body text-body-md font-medium hover:bg-accent-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2"
+      >
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="body-md">Tambah Baru</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>
